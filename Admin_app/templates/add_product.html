@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+{% extends 'dashboard.html' %}
+ {% block content %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+
+
+<form class="forms-sample" method="post" action="{% url 'save_product' %}" enctype="multipart/form-data">
+                        {% csrf_token %}
+
+                      <div class="form-group">
+                        <label >Category Name</label>
+                        <select class="form-control" name="catname">
+
+                        <option>Select Category</option>
+
+                            {% for d in categories %}
+                            <option>{{d.Category_name}}</option>
+                            {% endfor %}
+
+                        </select>
+                      </div>
+
+     <div class="form-group">
+                        <label >Product Name</label>
+                        <input type="text" name="productname" class="form-control"  placeholder="Product Name">
+                      </div>
+
+    <div class="form-group">
+                        <label >Price</label>
+                        <input type="number" name="price" class="form-control"  placeholder="Price">
+                      </div>
+
+
+     <div class="form-group">
+                        <label >Short Description</label>
+                        <textarea class="form-control" name="shortD" rows="4"></textarea>
+                      </div>
+
+
+
+     <div class="form-group">
+                        <label >Detailed Description</label>
+                        <textarea class="form-control" name="detailedD" rows="4"></textarea>
+                      </div>
+
+    <div class="form-group">
+                        <label >Brand</label>
+                        <input type="text" name="brand" class="form-control"  placeholder="Brand">
+                      </div>
+
+
+     <div class="form-group">
+                       <label>Image 1</label>
+
+            <input name="img1"  type="file" accept="image/*">
+         <label>Image 2</label>
+
+            <input name="img2"  type="file" accept="image/*">
+          <label>Image 3</label>
+
+            <input name="img3"  type="file" accept="image/*">
+
+
+                      </div>
+
+
+
+
+                      <button type="submit" class="btn btn-primary mr-2">Submit</button>
+                      <button class="btn btn-dark">Cancel</button>
+                    </form>
+
+
+</body>
+</html>
+{% endblock %}

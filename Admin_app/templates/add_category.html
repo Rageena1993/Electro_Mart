@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+{% extends 'dashboard.html' %}
+ {% block content %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<form class="forms-sample" method="post" action="{% url 'save_category' %}" enctype="multipart/form-data">
+                        {% csrf_token %}
+                      <div class="form-group">
+                        <label >Category Name</label>
+                        <input type="text" class="form-control" name="catname"  placeholder="Name">
+                      </div>
+
+
+
+
+
+                      <div class="form-group">
+                        <label >Description</label>
+
+                          <textarea name="description"  class="form-control" placeholder="Enter description" rows="4" required></textarea>
+                      </div>
+
+
+                <div class="form-group">
+                       <label>Category Image</label>
+
+            <input name="catimage"  type="file" accept="image/*">
+
+                      </div>
+
+
+
+                      <button type="submit" class="btn btn-primary mr-2">Submit</button>
+                      <button class="btn btn-dark">Cancel</button>
+                    </form>
+
+
+</body>
+</html>
+ {% endblock  %}

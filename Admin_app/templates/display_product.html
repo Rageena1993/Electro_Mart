@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+{% extends 'dashboard.html' %}
+ {% block content %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body><div class="col-md-12">
+                           <div class="white_shd full margin_bottom_30">
+                              <div class="full graph_head">
+                                 <div class="heading1 margin_0">
+                                    <h2>Product Tables</h2>
+                                 </div>
+                              </div>
+                              <div class="table_section padding_infor_info">
+                                 <div class="table-responsive" >
+                                    <table class="table">
+    <thead>
+        <tr>
+            <th>Category Name</th>
+            <th>Product Name</th>
+            <th>Price</th>
+            <th>Short Description</th>
+            <th>Detailed Description</th>
+            <th>Brand</th>
+            <th>Image 1</th>
+            <th>Image 2</th>
+            <th>Image 3</th>
+             <th>Options</th>
+        </tr>
+    </thead>
+
+    {% for i in data %}
+        <tr>
+            <td>{{i.CategoryName}} </td>
+              <td>{{i.Product_Name}} </td>
+              <td>{{i.Price}} </td>
+              <td>{{i.Short_Description}} </td>
+             <td>{{i.Detailed_Description}} </td>
+            <td>{{i.Brand}} </td>
+
+
+            <td><img src="{{ i.Image1.url }}" width="100px"> </td>
+            <td><img src="{{ i.Image2.url }}" width="100px"> </td>
+            <td><img src="{{ i.Image3.url }}" width="100px"> </td>
+
+
+
+
+
+
+             <td><a href="{% url 'edit_product' data_id=i.id %}">
+                 <button>Edit</button></a>
+                <a href="{% url 'delete_product' data_id=i.id %}">
+                 <button>Delete</button>
+             </a> </td>
+
+
+
+        </tr>
+        {% endfor %}
+
+
+
+
+
+                    </table>
+                                     </div>
+                              </div>
+                           </div>
+                        </div>
+
+
+</body>
+</html>
+{% endblock %}
